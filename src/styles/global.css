@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #1f2937;
+  --color-brand-muted: #4b5563;
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-brand font-sans antialiased;
+  }
+
+  a {
+    @apply text-brand underline-offset-2 hover:underline;
+  }
+}

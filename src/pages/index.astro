@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import site from "../data/site.json";
+---
+
+<BaseLayout
+  title="Home"
+  description={`${site.name} is a local service company serving ${site.city}, ${site.state}.`}
+>
+  <h1 class="text-3xl font-semibold tracking-tight">Local services in {site.city}, {site.state}</h1>
+  <p class="mt-4 max-w-2xl text-brand-muted">
+    Placeholder homepage for {site.name}. This starter is the foundation for Rank and Rent
+    websites. Replace this copy with market-specific content in a later iteration.
+  </p>
+</BaseLayout>

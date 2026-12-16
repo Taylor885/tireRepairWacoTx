@@ -1,0 +1,17 @@
+---
+import CallButton from "./CallButton.astro";
+import site from "../data/site.json";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-gray-200 bg-surface">
+  <div class="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-6 text-sm text-brand-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+    <p>
+      &copy; {year} {site.name}. Serving {site.city}, {site.state}.
+    </p>
+    <p>
+      <CallButton />
+    </p>
+  </div>
+</footer>

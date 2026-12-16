@@ -1,0 +1,25 @@
+---
+import site from "../data/site.json";
+
+interface Props {
+  text?: string;
+  showNumber?: boolean;
+  variant?: "link" | "solid";
+  class?: string;
+}
+
+const { text, showNumber = true, variant = "link", class: className } = Astro.props;
+const label = text && showNumber ? `${text} ${site.phone.display}` : text || site.phone.display;
+---
+
+<a
+  href={`tel:${site.phone.e164}`}
+  class:list={[
+    "whitespace-nowrap",
+    variant === "solid" &&
+      "inline-flex items-center justify-center rounded-md bg-brand px-3 py-2 text-sm font-medium text-white no-underline hover:no-underline hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+    className,
+  ]}
+>
+  {label}
+</a>

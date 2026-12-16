@@ -1,0 +1,23 @@
+{
+  "name": "Local Service Co",
+  "city": "Your City",
+  "state": "ST",
+  "phone": {
+    "display": "(555) 555-5555",
+    "e164": "+15555555555"
+  },
+  "domain": "example.com",
+  "formspreeEndpoint": "https://formspree.io/f/yourFormId",
+  "contactForm": {
+    "heading": "Request service",
+    "submitLabel": "Send inquiry",
+    "disclosure": "Inquiries submitted through this form may be shared with local service providers so they can respond to your request.",
+    "services": [
+      "Repair",
+      "Installation",
+      "Maintenance",
+      "Emergency service",
+      "Other"
+    ]
+  }
+}

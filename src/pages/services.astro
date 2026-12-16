@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import site from "../data/site.json";
+---
+
+<BaseLayout
+  title="Services"
+  description={`Services offered by ${site.name} in ${site.city}, ${site.state}.`}
+>
+  <h1 class="text-3xl font-semibold tracking-tight">Services</h1>
+  <p class="mt-4 max-w-2xl text-brand-muted">
+    Placeholder services page. List local service offerings here in a later iteration.
+  </p>
+</BaseLayout>

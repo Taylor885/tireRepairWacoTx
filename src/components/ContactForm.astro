@@ -1,0 +1,374 @@
+---
+import site from "../data/site.json";
+
+interface Props {
+  id?: string;
+  heading?: string;
+  submitLabel?: string;
+  disclosure?: string;
+  services?: string[];
+  endpoint?: string;
+}
+
+const {
+  id = "contact-form",
+  heading = site.contactForm?.heading || "Request service",
+  submitLabel = site.contactForm?.submitLabel || "Send inquiry",
+  disclosure = site.contactForm?.disclosure ||
+    "Inquiries submitted through this form may be shared with local service providers so they can respond to your request.",
+  services = site.contactForm?.services ?? [],
+  endpoint = site.formspreeEndpoint ?? "",
+} = Astro.props;
+
+const serviceOptions = services.map((service) => service.trim()).filter(Boolean);
+
+const placeholderFormIds = new Set(["yourformid", "your-id", "example", "xxxxxxxx", "changeme", "todo"]);
+
+function formspreeEndpoint(value: string) {
+  try {
+    const url = new URL(value.trim());
+    const pathname = url.pathname.replace(/\/+$/, "");
+    const formId = pathname.slice("/f/".length);
+    const isFormspree =
+      url.protocol === "https:" &&
+      url.hostname === "formspree.io" &&
+      /^\/f\/[A-Za-z0-9]+$/.test(pathname) &&
+      !placeholderFormIds.has(formId.toLowerCase());
+
+    return isFormspree ? `https://formspree.io${pathname}` : null;
+  } catch {
+    return null;
+  }
+}
+
+const resolvedEndpoint = formspreeEndpoint(endpoint);
+const isOperational = resolvedEndpoint !== null;
+const fieldClass =
+  "mt-1.5 w-full rounded-md border border-gray-300 bg-surface px-3 py-2 text-base text-brand shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed";
+---
+
+<section class="mt-10 max-w-xl" aria-labelledby={`${id}-heading`}>
+  <h2 id={`${id}-heading`} class="text-2xl font-semibold tracking-tight">{heading}</h2>
+
+  {
+    !isOperational && (
+      <p
+        id={`${id}-unavailable`}
+        class="mt-4 rounded-md border border-gray-300 bg-surface px-4 py-3 text-sm"
+        role="status"
+      >
+        This form is not yet operational. Set <code>formspreeEndpoint</code> in{" "}
+        <code>src/data/site.json</code> to your Formspree URL, for example{" "}
+        <code>https://formspree.io/f/yourFormId</code>.
+      </p>
+    )
+  }
+
+  <form
+    id={id}
+    class="mt-6"
+    method="POST"
+    action={resolvedEndpoint ?? undefined}
+    data-contact-form
+    data-operational={isOperational ? "true" : "false"}
+    data-phone={site.phone.display}
+    data-phone-href={`tel:${site.phone.e164}`}
+    aria-describedby={isOperational ? `${id}-disclosure` : `${id}-unavailable`}
+  >
+    <fieldset disabled={!isOperational} class="m-0 min-w-0 border-0 p-0">
+      <div class="hidden" aria-hidden="true">
+        <label for={`${id}-gotcha`}>Leave this field blank</label>
+        <input
+          id={`${id}-gotcha`}
+          type="text"
+          name="_gotcha"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
+      <input type="hidden" name="_subject" value={`New service inquiry for ${site.name}`} />
+
+      <div data-form-fields class="space-y-5">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for={`${id}-first-name`} class="block text-sm font-medium">
+              First name <span class="font-normal text-brand-muted">(required)</span>
+            </label>
+            <input
+              id={`${id}-first-name`}
+              class={fieldClass}
+              type="text"
+              name="first_name"
+              autocomplete="given-name"
+              required
+              maxlength="80"
+            />
+          </div>
+          <div>
+            <label for={`${id}-last-name`} class="block text-sm font-medium">
+              Last name <span class="font-normal text-brand-muted">(optional)</span>
+            </label>
+            <input
+              id={`${id}-last-name`}
+              class={fieldClass}
+              type="text"
+              name="last_name"
+              autocomplete="family-name"
+              maxlength="80"
+            />
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for={`${id}-phone`} class="block text-sm font-medium">
+              Phone number <span class="font-normal text-brand-muted">(required)</span>
+            </label>
+            <input
+              id={`${id}-phone`}
+              class={fieldClass}
+              type="tel"
+              name="phone"
+              autocomplete="tel"
+              inputmode="tel"
+              required
+              minlength="7"
+              maxlength="20"
+              title="Enter a phone number we can call."
+            />
+          </div>
+          <div>
+            <label for={`${id}-email`} class="block text-sm font-medium">
+              Email address <span class="font-normal text-brand-muted">(optional)</span>
+            </label>
+            <input
+              id={`${id}-email`}
+              class={fieldClass}
+              type="email"
+              name="email"
+              autocomplete="email"
+              maxlength="254"
+            />
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for={`${id}-service`} class="block text-sm font-medium">
+              Service needed{" "}
+              {
+                serviceOptions.length > 0 && (
+                  <span class="font-normal text-brand-muted">(required)</span>
+                )
+              }
+            </label>
+            {
+              serviceOptions.length > 0 ? (
+                <select id={`${id}-service`} class={fieldClass} name="service" required>
+                  <option value="" disabled selected>
+                    Select a service
+                  </option>
+                  {serviceOptions.map((service) => (
+                    <option value={service}>{service}</option>
+                  ))}
+                </select>
+              ) : (
+                <p class="mt-1.5 text-sm text-brand-muted">
+                  Service options have not been configured. Add them to{" "}
+                  <code>contactForm.services</code> in <code>src/data/site.json</code>.
+                </p>
+              )
+            }
+          </div>
+          <div>
+            <label for={`${id}-zip`} class="block text-sm font-medium">
+              ZIP code <span class="font-normal text-brand-muted">(required)</span>
+            </label>
+            <input
+              id={`${id}-zip`}
+              class={fieldClass}
+              type="text"
+              name="zip_code"
+              autocomplete="postal-code"
+              inputmode="numeric"
+              required
+              minlength="5"
+              maxlength="10"
+              pattern="[0-9]{5}(-[0-9]{4})?"
+              title="Enter a 5-digit ZIP code, or ZIP+4."
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for={`${id}-details`} class="block text-sm font-medium">
+            Additional details <span class="font-normal text-brand-muted">(optional)</span>
+          </label>
+          <textarea
+            id={`${id}-details`}
+            class={`${fieldClass} min-h-32 resize-y`}
+            name="details"
+            rows="5"
+            maxlength="2000"
+          ></textarea>
+        </div>
+      </div>
+
+      <p
+        id={`${id}-status`}
+        data-form-status
+        tabindex="-1"
+        role="status"
+        aria-live="polite"
+        class="mt-5 hidden scroll-mt-6 rounded-md border px-4 py-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      >
+      </p>
+
+      <div data-form-actions class="mt-5 space-y-4">
+        <p id={`${id}-disclosure`} data-form-disclosure class="text-sm text-brand-muted">
+          {disclosure}
+        </p>
+        <button
+          type="submit"
+          class="inline-flex w-full items-center justify-center rounded-md bg-brand px-4 py-2.5 text-sm font-medium text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        >
+          {submitLabel}
+        </button>
+      </div>
+    </fieldset>
+  </form>
+</section>
+
+<script>
+  type FormspreeError = { message?: string };
+  type FormspreeBody = { error?: string; errors?: FormspreeError[] };
+
+  function setStatus(status: HTMLElement, kind: "pending" | "success" | "error", message: string) {
+    status.textContent = message;
+    status.classList.remove(
+      "hidden",
+      "border-gray-300",
+      "bg-canvas",
+      "text-brand-muted",
+      "border-green-200",
+      "bg-green-50",
+      "text-green-900",
+      "border-red-200",
+      "bg-red-50",
+      "text-red-800",
+    );
+
+    if (kind === "success") {
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      status.classList.add("border-green-200", "bg-green-50", "text-green-900");
+      return;
+    }
+
+    if (kind === "error") {
+      status.setAttribute("role", "alert");
+      status.removeAttribute("aria-live");
+      status.classList.add("border-red-200", "bg-red-50", "text-red-800");
+      return;
+    }
+
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    status.classList.add("border-gray-300", "bg-canvas", "text-brand-muted");
+  }
+
+  function setCallFailure(status: HTMLElement, form: HTMLFormElement) {
+    setStatus(status, "error", "Your inquiry could not be sent. Please try again.");
+
+    const phone = form.dataset.phone?.trim();
+    const href = form.dataset.phoneHref?.trim();
+    if (!phone || !href) return;
+
+    status.replaceChildren(
+      document.createTextNode("Your inquiry could not be sent. Please try again, or call "),
+    );
+    const link = document.createElement("a");
+    link.href = href;
+    link.textContent = phone;
+    status.append(link, document.createTextNode("."));
+  }
+
+  document.querySelectorAll<HTMLFormElement>("form[data-contact-form]").forEach((form) => {
+    if (form.dataset.operational !== "true") {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+      });
+      return;
+    }
+
+    const status = form.querySelector<HTMLElement>("[data-form-status]");
+    const submit = form.querySelector<HTMLButtonElement>("button[type='submit']");
+    const fields = form.querySelector<HTMLElement>("[data-form-fields]");
+    const disclosure = form.querySelector<HTMLElement>("[data-form-disclosure]");
+    if (!status || !submit) return;
+
+    const submitLabel = submit.textContent?.trim() || "Send";
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      submit.disabled = true;
+      submit.textContent = "Sending…";
+      form.setAttribute("aria-busy", "true");
+      setStatus(status, "pending", "Sending your inquiry…");
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+
+        if (response.ok) {
+          form.reset();
+          if (fields) fields.hidden = true;
+          if (disclosure) disclosure.hidden = true;
+          submit.hidden = true;
+          setStatus(
+            status,
+            "success",
+            "Thanks. Your inquiry was sent. A local provider may follow up at the phone number you provided.",
+          );
+          status.focus();
+          return;
+        }
+
+        let message = "";
+        try {
+          const data = (await response.json()) as FormspreeBody;
+          const details = (data.errors ?? [])
+            .map((error) => error.message?.trim())
+            .filter((errorMessage): errorMessage is string => Boolean(errorMessage));
+          if (details.length > 0) {
+            message = details.join(" ");
+          } else if (data.error?.trim()) {
+            message = data.error.trim();
+          }
+        } catch {
+          message = "";
+        }
+
+        if (message) {
+          setStatus(status, "error", message);
+        } else {
+          setCallFailure(status, form);
+        }
+        status.focus();
+      } catch {
+        setCallFailure(status, form);
+        status.focus();
+      } finally {
+        form.removeAttribute("aria-busy");
+        if (!submit.hidden) {
+          submit.disabled = false;
+          submit.textContent = submitLabel;
+        }
+      }
+    });
+  });
+</script>
