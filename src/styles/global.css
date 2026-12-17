@@ -1,19 +1,70 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #1f2937;
-  --color-brand-muted: #4b5563;
-  --color-canvas: #f8fafc;
+  --color-brand: #10233f;
+  --color-brand-dark: #0b1a30;
+  --color-brand-muted: #4d5d6d;
+  --color-accent: #f5c400;
+  --color-accent-strong: #e0b200;
+  --color-canvas: #f4f7fb;
   --color-surface: #ffffff;
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --color-line: #e2e8f0;
+  --font-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-canvas text-brand font-sans antialiased;
   }
 
   a {
     @apply text-brand underline-offset-2 hover:underline;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-brand hover:bg-accent-strong hover:no-underline focus-visible:outline-accent;
+  }
+
+  .btn-brand {
+    @apply bg-brand text-white hover:bg-brand-dark hover:no-underline focus-visible:outline-accent;
+  }
+
+  .btn-outline-light {
+    @apply border border-white/75 bg-white/5 text-white hover:bg-white/15 hover:no-underline focus-visible:outline-white;
+  }
+
+  .btn-outline-brand {
+    @apply border-2 border-brand bg-transparent text-brand hover:bg-brand hover:text-white hover:no-underline focus-visible:outline-brand;
+  }
+
+  .hero-backdrop {
+    background:
+      radial-gradient(ellipse at 88% 42%, rgb(245 196 0 / 0.2), transparent 34%),
+      radial-gradient(ellipse at 0% 100%, rgb(255 255 255 / 0.07), transparent 40%),
+      linear-gradient(165deg, #1b406f 0%, #10233f 50%, #0b1a30 100%);
+  }
+
+  .section-heading {
+    @apply text-3xl font-extrabold tracking-tight text-brand sm:text-4xl;
+  }
+
+  .section-copy {
+    @apply mt-3 max-w-2xl text-base leading-relaxed text-brand-muted sm:text-lg;
   }
 }

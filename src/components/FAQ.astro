@@ -1,0 +1,35 @@
+---
+import site from "../data/site.json";
+
+interface Props {
+  level?: "h1" | "h2";
+}
+
+const { level = "h2" } = Astro.props;
+const Heading = level;
+---
+
+<section class="bg-canvas py-16 sm:py-20" aria-labelledby="faq-heading">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6">
+    <Heading id="faq-heading" class="section-heading">Common questions</Heading>
+    <p class="section-copy">{site.faqIntro}</p>
+    <div class="mt-8 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+      {
+        site.faqs.map((item) => (
+          <details class="group px-5 py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+              {item.question}
+              <span
+                class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-lg leading-none text-accent transition-transform group-open:rotate-45"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-brand-muted">{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

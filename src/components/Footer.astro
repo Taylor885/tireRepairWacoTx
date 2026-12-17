@@ -3,15 +3,54 @@ import CallButton from "./CallButton.astro";
 import site from "../data/site.json";
 
 const year = new Date().getFullYear();
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
+];
 ---
 
-<footer class="border-t border-gray-200 bg-surface">
-  <div class="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-6 text-sm text-brand-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-    <p>
-      &copy; {year} {site.name}. Serving {site.city}, {site.state}.
-    </p>
-    <p>
-      <CallButton />
+<footer class="bg-brand-dark text-white">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
+    <div>
+      <p class="text-lg font-extrabold uppercase tracking-wide">{site.name}</p>
+      <p class="mt-3 max-w-xs text-sm leading-relaxed text-white/75">
+        {site.tagline} for drivers in {site.city}, {site.state}. Call or send a request and a local provider can follow up.
+      </p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="text-sm font-bold uppercase tracking-[0.14em] text-accent">Explore</p>
+      <ul class="mt-4 space-y-2">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-white no-underline hover:text-accent hover:no-underline">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div>
+      <p class="text-sm font-bold uppercase tracking-[0.14em] text-accent">Call</p>
+      <p class="mt-4">
+        <CallButton class="font-semibold text-white" />
+      </p>
+      <p class="mt-2 text-sm text-white/75">
+        {site.city}, {site.state}
+      </p>
+      <p class="mt-4">
+        <a href="/contact" class="text-sm font-semibold text-white no-underline hover:text-accent hover:no-underline">
+          Request service
+        </a>
+      </p>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="mx-auto max-w-6xl px-4 py-4 text-xs leading-relaxed text-white/70 sm:px-6">
+      &copy; {year} {site.name}. Hours, service area, and pricing are confirmed with the provider before work starts.
     </p>
   </div>
 </footer>

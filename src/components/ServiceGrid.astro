@@ -1,0 +1,33 @@
+---
+import Icon from "./Icon.astro";
+import site from "../data/site.json";
+
+interface Props {
+  level?: "h1" | "h2";
+}
+
+const { level = "h2" } = Astro.props;
+const Heading = level;
+---
+
+<section class="bg-surface py-16 sm:py-20" aria-labelledby="services-heading">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <Heading id="services-heading" class="section-heading">
+      Tire services in {site.city}
+    </Heading>
+    <p class="section-copy">{site.servicesIntro}</p>
+    <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        site.serviceItems.map((item) => (
+          <li class="flex h-full flex-col rounded-2xl border border-line bg-canvas p-5">
+            <span class="grid h-12 w-12 place-items-center rounded-full bg-brand text-accent">
+              <Icon name={item.icon} />
+            </span>
+            <h3 class="mt-4 text-lg font-bold text-brand">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-brand-muted">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

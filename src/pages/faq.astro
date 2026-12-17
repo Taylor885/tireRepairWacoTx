@@ -1,15 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import CTA from "../components/CTA.astro";
+import FAQ from "../components/FAQ.astro";
 import site from "../data/site.json";
 ---
 
 <BaseLayout
   title="FAQ"
-  description={`Frequently asked questions about ${site.name} in ${site.city}, ${site.state}.`}
+  description={`Common questions about requesting tire help from ${site.name} in ${site.city}, ${site.state}.`}
+  contained={false}
 >
-  <h1 class="text-3xl font-semibold tracking-tight">Frequently Asked Questions</h1>
-  <p class="mt-4 max-w-2xl text-brand-muted">
-    Placeholder FAQ page. Add common questions and answers for this market in a later
-    iteration.
-  </p>
+  <FAQ level="h1" />
+  <CTA />
 </BaseLayout>

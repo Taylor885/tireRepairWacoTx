@@ -1,25 +1,28 @@
 ---
+import Icon from "./Icon.astro";
 import site from "../data/site.json";
 
 interface Props {
   text?: string;
   showNumber?: boolean;
-  variant?: "link" | "solid";
+  variant?: "link" | "solid" | "accent";
   class?: string;
 }
 
 const { text, showNumber = true, variant = "link", class: className } = Astro.props;
 const label = text && showNumber ? `${text} ${site.phone.display}` : text || site.phone.display;
+const isButton = variant === "solid" || variant === "accent";
 ---
 
 <a
   href={`tel:${site.phone.e164}`}
   class:list={[
     "whitespace-nowrap",
-    variant === "solid" &&
-      "inline-flex items-center justify-center rounded-md bg-brand px-3 py-2 text-sm font-medium text-white no-underline hover:no-underline hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+    variant === "solid" && "btn btn-brand",
+    variant === "accent" && "btn btn-accent",
     className,
   ]}
 >
+  {isButton && <Icon name="phone" class="h-4 w-4" />}
   {label}
 </a>

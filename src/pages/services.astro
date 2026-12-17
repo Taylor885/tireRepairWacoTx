@@ -1,14 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import CTA from "../components/CTA.astro";
+import ServiceGrid from "../components/ServiceGrid.astro";
 import site from "../data/site.json";
 ---
 
 <BaseLayout
   title="Services"
-  description={`Services offered by ${site.name} in ${site.city}, ${site.state}.`}
+  description={`Tire services requested through ${site.name} in ${site.city}, ${site.state}.`}
+  contained={false}
 >
-  <h1 class="text-3xl font-semibold tracking-tight">Services</h1>
-  <p class="mt-4 max-w-2xl text-brand-muted">
-    Placeholder services page. List local service offerings here in a later iteration.
-  </p>
+  <ServiceGrid level="h1" />
+  <CTA />
 </BaseLayout>

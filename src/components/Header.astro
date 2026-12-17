@@ -1,5 +1,6 @@
 ---
 import CallButton from "./CallButton.astro";
+import Icon from "./Icon.astro";
 import site from "../data/site.json";
 
 const currentPath = Astro.url.pathname;
@@ -19,33 +20,93 @@ function isCurrent(href: string) {
 }
 ---
 
-<header class="border-b border-gray-200 bg-surface">
-  <div class="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-    <a href="/" class="text-lg font-semibold no-underline">
-      {site.name}
+<header class="sticky top-0 z-40 border-b border-white/10 bg-brand text-white">
+  <div class="relative mx-auto flex max-w-6xl flex-nowrap items-center gap-2 px-4 py-3 sm:gap-3 sm:px-6">
+    <a href="/" class="order-1 mr-auto flex min-w-0 items-center gap-2 text-white no-underline hover:text-white hover:no-underline sm:gap-3">
+      <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent text-brand">
+        <Icon name="tire" class="h-7 w-7" />
+      </span>
+      <span class="min-w-0">
+        <span class="block truncate text-sm font-extrabold uppercase leading-tight tracking-wide sm:text-base">
+          {site.name}
+        </span>
+        <span class="block truncate text-xs text-white/70">{site.tagline}</span>
+      </span>
     </a>
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-      <nav aria-label="Primary">
-        <ul class="flex flex-wrap gap-x-6 gap-y-2">
-          {
-            links.map((link) => (
-              <li>
-                <a
-                  href={link.href}
-                  class:list={[
-                    "no-underline hover:underline",
-                    isCurrent(link.href) && "font-semibold",
-                  ]}
-                  aria-current={isCurrent(link.href) ? "page" : undefined}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-      <CallButton text="Call" variant="solid" />
-    </div>
+    <CallButton
+      variant="accent"
+      text="Call"
+      showNumber={false}
+      class="order-2 px-3 py-2 sm:hidden"
+    />
+    <CallButton variant="accent" class="order-2 hidden px-3 py-2 text-xs sm:inline-flex sm:px-4 sm:text-sm md:order-3" />
+    <button
+      type="button"
+      class="order-3 inline-flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
+      aria-controls="primary-nav"
+      aria-expanded="false"
+      data-nav-toggle
+    >
+      <span class="sr-only" data-nav-label>Open menu</span>
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-icon-closed>
+        <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+      <svg class="hidden h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-icon-open>
+        <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+    <nav
+      id="primary-nav"
+      aria-label="Primary"
+      class="absolute inset-x-0 top-full z-30 hidden border-t border-white/10 bg-brand px-4 py-4 md:static md:order-2 md:flex md:w-auto md:border-0 md:bg-transparent md:p-0"
+    >
+      <ul class="flex flex-col gap-1 md:flex-row md:items-center md:gap-6">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  "block rounded-lg px-3 py-2 text-sm font-semibold no-underline hover:bg-white/10 hover:text-accent hover:no-underline md:px-0 md:py-0 md:hover:bg-transparent",
+                  isCurrent(link.href) ? "text-accent" : "text-white",
+                ]}
+                aria-current={isCurrent(link.href) ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
 </header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+  const nav = document.querySelector<HTMLElement>("#primary-nav");
+  const label = toggle?.querySelector<HTMLElement>("[data-nav-label]");
+  const iconOpen = toggle?.querySelector<HTMLElement>("[data-icon-open]");
+  const iconClosed = toggle?.querySelector<HTMLElement>("[data-icon-closed]");
+
+  function setOpen(open: boolean) {
+    if (!toggle || !nav) return;
+    nav.classList.toggle("hidden", !open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (label) label.textContent = open ? "Close menu" : "Open menu";
+    iconOpen?.classList.toggle("hidden", !open);
+    iconClosed?.classList.toggle("hidden", open);
+  }
+
+  toggle?.addEventListener("click", () => {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  nav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        setOpen(false);
+      }
+    });
+  });
+</script>

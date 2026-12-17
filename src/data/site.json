@@ -1,23 +1,113 @@
 {
-  "name": "Local Service Co",
-  "city": "Your City",
-  "state": "ST",
+  "name": "Waco Tire Repair",
+  "tagline": "Mobile tire help",
+  "city": "Waco",
+  "state": "TX",
   "phone": {
-    "display": "(555) 555-5555",
+    "display": "(615) 555-5555",
     "e164": "+15555555555"
   },
   "domain": "example.com",
   "formspreeEndpoint": "https://formspree.io/f/yourFormId",
+  "hero": {
+    "badge": "Mobile tire service",
+    "headlineLead": "Flat tire?",
+    "headlineAccent": "We come to you.",
+    "lede": "Tire help for flats, swaps, and replacements around Waco. Call for current availability, or send a request and a local provider can follow up."
+  },
+  "highlights": [
+    {
+      "icon": "pin",
+      "title": "Mobile visits",
+      "text": "Requested at home, work, or a safe roadside stop."
+    },
+    {
+      "icon": "wrench",
+      "title": "Common tire jobs",
+      "text": "Flats, spare swaps, and replacement mounts."
+    },
+    {
+      "icon": "clock",
+      "title": "Direct follow-up",
+      "text": "Call, or ask a local provider to call you back."
+    }
+  ],
+  "servicesIntro": "Tire jobs people ask for in Waco. Confirm the exact job, tire size, and timing before a visit.",
+  "serviceItems": [
+    {
+      "icon": "wrench",
+      "title": "Flat tire repair",
+      "text": "Punctures and slow leaks on common passenger tires, when a repair is the safe option."
+    },
+    {
+      "icon": "refresh",
+      "title": "Tire changes",
+      "text": "Help swapping a spare or mounting a replacement. Have the sidewall size ready if you can."
+    },
+    {
+      "icon": "pin",
+      "title": "Mobile visits",
+      "text": "The stop is confirmed before anyone comes out, including whether the car is in a safe spot."
+    },
+    {
+      "icon": "tire",
+      "title": "Replacement tires",
+      "text": "Ask which sizes are available. Stock changes, so confirm a tire before you schedule."
+    }
+  ],
+  "faqIntro": "Practical answers for requesting tire help. Hours, prices, and the exact coverage area still have to be confirmed with the provider.",
+  "faqs": [
+    {
+      "question": "Do you come to the car?",
+      "answer": "Yes, this site is for mobile tire help. Share where the vehicle is parked. The provider confirms that the stop is one they can reach."
+    },
+    {
+      "question": "Which areas are covered?",
+      "answer": "These pages are written for Waco, Texas. A visit outside the city is not guaranteed here. Ask about your ZIP code before you count on someone driving out."
+    },
+    {
+      "question": "How soon can someone arrive?",
+      "answer": "This site does not promise a response time. Availability depends on the day, the location, and the job. Call the number on the page for the current timing."
+    },
+    {
+      "question": "What does a visit cost?",
+      "answer": "Prices are not listed because they are not confirmed for this site. Ask for the cost before any work starts. Sending the form does not lock in a price."
+    },
+    {
+      "question": "What should I have ready?",
+      "answer": "Your location, the vehicle type, and the tire size if you can read it on the sidewall. Mention whether you have a spare and whether the car is somewhere safe to work."
+    },
+    {
+      "question": "Are you open 24 hours?",
+      "answer": "Hours are not confirmed on this website. Call before you assume someone is available overnight, on weekends, or on holidays."
+    }
+  ],
+  "cta": {
+    "title": "Need a tire fixed in Waco?",
+    "text": "Call the number on this site or send a request. A local provider may follow up at the phone number you give."
+  },
+  "reassurance": [
+    "No obligation",
+    "Price confirmed first",
+    "Local follow-up"
+  ],
   "contactForm": {
-    "heading": "Request service",
-    "submitLabel": "Send inquiry",
+    "heading": "Tell us about the tire",
+    "submitLabel": "Request service",
     "disclosure": "Inquiries submitted through this form may be shared with local service providers so they can respond to your request.",
     "services": [
-      "Repair",
-      "Installation",
-      "Maintenance",
-      "Emergency service",
+      "Flat tire repair",
+      "Tire change",
+      "Mobile visit",
+      "Replacement tire",
       "Other"
     ]
-  }
+  },
+  "editorNotes": [
+    "Business name is starter copy. Replace it with the legal name before launch.",
+    "phone.display and phone.e164 are still the template placeholder. Replace both with this market's CallRail tracking number.",
+    "domain and formspreeEndpoint are still placeholders. The contact form stays disabled until formspreeEndpoint is a real Formspree URL.",
+    "Do not add 24/7 claims, star ratings, review counts, insurance, licensing, a street address, or prices until the business confirms them.",
+    "Confirm hours, the real service area, and which tire jobs are actually offered."
+  ]
 }

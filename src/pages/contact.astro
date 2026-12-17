@@ -9,11 +9,9 @@ import site from "../data/site.json";
   title="Contact"
   description={`Contact ${site.name} in ${site.city}, ${site.state}.`}
 >
-  <h1 class="text-3xl font-semibold tracking-tight">Contact</h1>
-  <p class="mt-4 max-w-2xl text-brand-muted">
-    Call{" "}
-    <CallButton />{" "}
-    or send an inquiry below.
+  <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Contact</h1>
+  <p class="mt-4 max-w-2xl text-lg text-brand-muted">
+    Call <CallButton class="font-semibold" /> or send a request below. A local provider may follow up.
   </p>
   <ContactForm />
 </BaseLayout>
